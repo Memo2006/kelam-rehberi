@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>İsbât-ı Vâcib | Kelâm, Kozmoloji ve Din Felsefesi Portalı</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-alt: #f0eee8;
+      --text: #1c1b18;
+      --text-muted: #57534a;
+      --border: #d8d3c8;
+      --accent: #1e4d6b;
+      --accent-strong: #13354b;
+      --accent-soft: #e6eff5;
+      --warn: #7c3a10;
+      --warn-soft: #fdf0e6;
+      --focus: #b45309;
+      --radius: 0.75rem;
+      --measure: 65ch;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121417;
+        --surface: #1b1f24;
+        --surface-alt: #242930;
+        --text: #eceae4;
+        --text-muted: #b0aba0;
+        --border: #343a44;
+        --accent: #7cc0e8;
+        --accent-strong: #a7d7f4;
+        --accent-soft: #1b2f3d;
+        --warn: #f4b183;
+        --warn-soft: #312116;
+        --focus: #fbbf24;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #121417;
+      --surface: #1b1f24;
+      --surface-alt: #242930;
+      --text: #eceae4;
+      --text-muted: #b0aba0;
+      --border: #343a44;
+      --accent: #7cc0e8;
+      --accent-strong: #a7d7f4;
+      --accent-soft: #1b2f3d;
+      --warn: #f4b183;
+      --warn-soft: #312116;
+      --focus: #fbbf24;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      line-height: 1.65;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: var(--surface);
+      padding: 0.75rem 1rem;
+      z-index: 100;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+      border-radius: 0.5rem;
+    }
+
+    .container {
+      width: min(calc(100% - 2rem), 68rem);
+      margin-inline: auto;
+    }
+
+    header.site-header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding-block: clamp(1.25rem, 3vw, 2rem);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    h1 {
+      margin: 0.6rem 0 0.5rem;
+      font-size: clamp(1.75rem, 1.214rem + 2.381vw, 3rem);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+    }
+
+    h2 {
+      font-size: clamp(1.35rem, 1.08rem + 1.2vw, 2rem);
+      line-height: 1.25;
+      margin-top: 0;
+    }
+
+    h3 {
+      font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      line-height: 1.3;
+      margin-top: 0;
+    }
+
+    .subtitle {
+      max-width: var(--measure);
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    button, input[type="search"] {
+      font: inherit;
+      color: inherit;
+    }
+
+    .theme-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .controls-bar {
+      margin-block: 1.5rem 1rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .search-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1 1 16rem;
+      min-height: 46px;
+      padding: 0.55rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface);
+    }
+
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.55rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    main {
+      padding-bottom: 3.5rem;
+    }
+
+    .panel {
+      padding-top: 1.25rem;
+    }
+
+    .panel[hidden] {
+      display: none;
+    }
+
+    .prose {
+      max-width: var(--measure);
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+      gap: 1.15rem;
+      margin-top: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .card-badge {
+      align-self: flex-start;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.35rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .card-note {
+      margin-top: auto;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      background: var(--surface-alt);
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .accordion-list {
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+      max-width: 52rem;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    summary {
+      list-style: none;
+      min-height: 48px;
+      padding: 0.9rem 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    .qa-body {
+      padding: 0.9rem 1.15rem 1.15rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .qa-block-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+      color: var(--warn);
+      background: var(--warn-soft);
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.3rem;
+    }
+
+    .qa-block-label.reply {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: 0.9rem;
+      margin-top: 1.25rem;
+    }
+
+    .term-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+    }
+
+    .term-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .empty-state {
+      padding: 1.25rem;
+      background: var(--surface-alt);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-block: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe atla</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <span class="brand-tag">Kelâm • Kozmoloji • Din Felsefesi</span>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false">
+          Tema: Sistem
+        </button>
+      </div>
+      <h1>İsbât-ı Vâcib ve Modern Tartışmalar</h1>
+      <p class="subtitle">
+        Klasik İslam kelâmının varlık delillerini, çağdaş kozmoloji ve ince ayar verilerini, kötülük problemini ve ateist itirazları karşılaştırmalı inceleyen başvuru portalı.
+      </p>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="controls-bar">
+      <div class="search-wrap">
+        <label for="site-search" class="skip-link">İçerikte ara</label>
+        <input
+          id="site-search"
+          class="search-input"
+          type="search"
+          placeholder="Kavram, düşünür veya itiraz ara (örn. BGV, cevher, Râzî, çoklu evren)..."
+          aria-label="Kavram, düşünür veya itiraz ara"
+        >
+      </div>
+
+      <div class="tablist" role="tablist" aria-label="Konu Modülleri">
+        <button class="tab-btn" role="tab" id="tab-klasik" aria-controls="panel-klasik" aria-selected="true" tabindex="0">
+          Klasik Deliller
+        </button>
+        <button class="tab-btn" role="tab" id="tab-kozmoloji" aria-controls="panel-kozmoloji" aria-selected="false" tabindex="-1">
+          Modern Kozmoloji
+        </button>
+        <button class="tab-btn" role="tab" id="tab-inceayar" aria-controls="panel-inceayar" aria-selected="false" tabindex="-1">
+          İnce Ayar ve Çoklu Evren
+        </button>
+        <button class="tab-btn" role="tab" id="tab-itirazlar" aria-controls="panel-itirazlar" aria-selected="false" tabindex="-1">
+          Ateist İtirazlar
+        </button>
+        <button class="tab-btn" role="tab" id="tab-kotuluk" aria-controls="panel-kotuluk" aria-selected="false" tabindex="-1">
+          Kötülük ve Bilim
+        </button>
+        <button class="tab-btn" role="tab" id="tab-sozluk" aria-controls="panel-sozluk" aria-selected="false" tabindex="-1">
+          Kelâm Sözlüğü
+        </button>
+      </div>
+    </div>
+
+    <section id="panel-klasik" class="panel" role="tabpanel" aria-labelledby="tab-klasik">
+      <h2>Klasik Kelâm ve Felsefe Delilleri</h2>
+      <p class="prose">
+        İslam düşüncesinde Allah'ın varlığını akli yollarla temellendirme disiplini isbât-ı vâcib olarak adlandırılır. İlk dönem kelâmcıları hudûsu, filozoflar ve müteahhirîn kelâmcıları ise imkân kavramını merkeze almıştır.
+      </p>
+      <div id="klasik-cards" class="grid-cards"></div>
+    </section>
+
+    <section id="panel-kozmoloji" class="panel" role="tabpanel" aria-labelledby="tab-kozmoloji" hidden>
+      <h2>Kelâm Kozmolojik Argümanı ve Fizik</h2>
+      <p class="prose">
+        Çağdaş analitik din felsefesinde William Lane Craig ve Enis Doko gibi isimlerce tartışılan Kelâm Kozmolojik Argümanı, evrenin zamanda bir başlangıcı olduğu öncülünü felsefi sonsuzluk eleştirileri ve modern fizik teoremleriyle destekler.
+      </p>
+      <div id="kozmoloji-cards" class="grid-cards"></div>
+    </section>
+
+    <section id="panel-inceayar" class="panel" role="tabpanel" aria-labelledby="tab-inceayar" hidden>
+      <h2>İnce Ayar (Fine-Tuning) ve Çoklu Evren</h2>
+      <p class="prose">
+        Robin Collins'in tasnifiyle doğa yasaları, temel fiziksel sabitler ve başlangıç koşullarındaki dar yaşam aralığı; tasarım çıkarımı ile antropik ilke ve çoklu evren hipotezi arasında yoğun bir olasılık tartışması doğurur.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fiziksel Sabit / Parametre</th>
+              <th>Kritik Aralık</th>
+              <th>Sapma Sonucu</th>
+            </tr>
+          </thead>
+          <tbody id="finetuning-tbody"></tbody>
+        </table>
+      </div>
+      <div id="inceayar-cards" class="grid-cards"></div>
+    </section>
+
+    <section id="panel-itirazlar" class="panel" role="tabpanel" aria-labelledby="tab-itirazlar" hidden>
+      <h2>Ateist İtirazlar ve Karşı Argümanlar</h2>
+      <p class="prose">
+        J. L. Mackie, Graham Oppy, Adolf Grünbaum, Wes Morriston ve Sean Carroll gibi düşünürlerin yönelttiği başlıca epistemolojik, fiziksel ve mantıksal eleştiriler ile kelâm/teizm cephesinin yanıtları.
+      </p>
+      <div id="itirazlar-list" class="accordion-list"></div>
+    </section>
+
+    <section id="panel-kotuluk" class="panel" role="tabpanel" aria-labelledby="tab-kotuluk" hidden>
+      <h2>Kötülük Problemi, İlâhî Hikmet ve Bilim Felsefesi</h2>
+      <p class="prose">
+        İslam kelâmı kötülük problemini yalnızca soyut bir teodise olarak değil, ta'dîl ve hüsün-kubuh bağlamında insan özgürlüğü, kudret ve ilâhî hikmet ekseninde inceler.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kelâm Ekolü</th>
+              <th>Temel İlke</th>
+              <th>Hüsün-Kubuh ve Kötülüğe Yaklaşım</th>
+            </tr>
+          </thead>
+          <tbody id="schools-tbody"></tbody>
+        </table>
+      </div>
+      <div id="kotuluk-cards" class="grid-cards"></div>
+    </section>
+
+    <section id="panel-sozluk" class="panel" role="tabpanel" aria-labelledby="tab-sozluk" hidden>
+      <h2>Temel Kelâm ve Felsefe Terimleri Sözlüğü</h2>
+      <p class="prose">
+        Tartışmalarda sıkça geçen klasik kavramsal çerçeveyi doğru anlamak için temel terimler dizini.
+      </p>
+      <div id="sozluk-grid" class="glossary-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Tek dosyalı statik mimari • WAI-ARIA Tabs &amp; WCAG 2.2 uyumlu dokunma ve tipografi standartlarıyla hazırlanmıştır.</p>
+    </div>
+  </footer>
+
+  <script id="site-data" type="application/json">
+  {
+    "klasik": [
+      {
+        "badge": "Mütekaddimîn Kelâmı",
+        "title": "Hudûs Delili (Cevher ve Araz Yöntemi)",
+        "body": "Âlem, mekânda yer kaplayan cevherler ile onlarda ortaya çıkan hareket, sükûn, birleşme ve ayrılma gibi geçici arazlardan oluşur. Arazlar değiştiği için hâdistir (sonradan olmuştur); hâdislerden ayrı kalamayan cisimler de hâdis olup bir muhdise muhtaçtır. İmam Mâtürîdî (hadesü'l-a'yân), Eş'arî, Bâkıllânî ve Cüveynî bu delili Dehrîlere karşı kullanmıştır.",
+        "note": "Klasik ve modern eleştiriler: İbn Sivâr el-Bağdâdî arazların ancak önceden var olan bir cisme katılabileceğini savunarak yöntemi eleştirmiş; Şiblî Nu'mânî ise değişimin maddede değil formda olduğunu ileri sürmüştür."
+      },
+      {
+        "badge": "Meşşâî Felsefe & Müteahhirîn",
+        "title": "İmkân Delili ve Vâcibü'l-Vücûd",
+        "body": "Fârâbî ve İbn Sînâ tarafından geliştirilen, Fahreddin er-Râzî ve Celâleddîn ed-Devvânî tarafından kelâmî bağlamda derinleştirilen (ve Devvânî örneğinde hudûs ile birlikte ele alınan) delil, varlığı özü gereği zorunlu (vâcibü'l-vücûd) ve varlığı ile yokluğu eşit (mümkin) şeklinde ayırır. Mümkünün var olabilmesi için bir müreccihe (tercih ediciye) ihtiyacı vardır; devr ve teselsül imkânsız olduğundan zincir Zorunlu Varlık'ta son bulur.",
+        "note": "Fahreddin er-Râzî, mahiyetleri aynı olan cisimlerin farklı sıfatlar almasını bir muhassısın varlığına bağlar ve müreccihsiz tercihi (tercih bilâ müreccih) aklen imkânsız sayar."
+      },
+      {
+        "badge": "Kur'an ve Kelâm",
+        "title": "Gaye, Nizam ve Tevhid Delili",
+        "body": "Tabiatta gözlemlenen hassas düzen, uyum ve fayda-hikmet ilişkisi (inâyet ve itkân) ilim ve irade sahibi bir yaratıcıya işaret eder. Ayrıca Enbiyâ 21/22 bağlamında iki sonsuz iradenin yaratmada çatışacağı akıl yürütmesiyle düzenin yaratıcının tekliğini (tevhid) de gösterdiği savunulur.",
+        "note": "Tenzih ilkesi gereği bu düzenin kurucusu olan Allah, yaratılmışlara benzemekten (teşbih/tecsîm) ve cevher, cisim ya da araz olmaktan münezzehtir."
+      }
+    ],
+    "kozmoloji": [
+      {
+        "badge": "Mantıksal Çerçeve",
+        "title": "Kelâm Kozmolojik Argümanı (KCA)",
+        "body": "1) Var olmaya başlayan her şeyin bir nedeni vardır. 2) Evren var olmaya başlamıştır. 3) Dolayısıyla evrenin bir nedeni vardır. Bu neden zaman ve mekânın ötesinde, madde dışı, ezeli ve irade sahibi bir fail olarak yorumlanır.",
+        "note": "A-teorisi (akan zaman) savunulsa da William Lane Craig, B-teorisi (blok evren) altında dahi geçmişte ilk anın varlığının başlangıç sayılabileceğini öne sürer."
+      },
+      {
+        "badge": "Matematik & Metafizik",
+        "title": "Fiili Sonsuzluk İmkânsızlığı",
+        "body": "Hilbert'in Oteli ve Grim Reaper (Ölüm Meleği) paradokslarıyla gerçek dünyada fiili bir sonsuzluğun (actual infinite) bulunamayacağı savunulur. Geçmiş olaylar dizisi ardışık ekleme ile oluştuğundan sonsuz geçmiş mümkün değildir; yalnızca geleceğe doğru potansiyel sonsuzluk söz konusudur.",
+        "note": "Eleştirmenler ise matematiksel sonsuz kümelerin tutarlılığını öne sürerek mantıksal paradoksların fiziksel imkânsızlık kanıtlamadığını savunur."
+      },
+      {
+        "badge": "Fizik (2003)",
+        "title": "Büyük Patlama ve BGV Teoremi",
+        "body": "Borde, Guth ve Vilenkin teoremi; tarihi boyunca ortalama olarak genişleyen (ortalama Hubble sabiti pozitif) herhangi bir uzay-zamanın geçmişe doğru jeodezik olarak tamamlanmamış olduğunu ve bir geçmiş sınıra sahip olması gerektiğini gösterir.",
+        "note": "Bilimsel ihtiyat: Teorem madde içeriği veya Einstein denklemleri varsayımı gerektirmez; ancak sınırın kendisinin doğasını ve ötesinde kuantum kütleçekimi ya da büzülme bulunup bulunmadığını tartışmaya açık bırakır."
+      },
+      {
+        "badge": "Termodinamik",
+        "title": "Entropi ve Isı Ölümü Argümanı",
+        "body": "Termodinamiğin İkinci Yasası gereği kapalı bir sistemde entropi artar veya sabit kalır. Evren sonsuz bir geçmişe sahip olsaydı çoktan maksimum entropi dengesine (ısı ölümüne) ulaşmış olurdu; hâlen düşük entropide olmamız sonlu bir geçmişe işaret eder.",
+        "note": "Bilimsel itiraz: İkinci yasa mutlak değil istatistiksel bir doğa yasasıdır ve dalgalanmalara izin verebilir."
+      }
+    ],
+    "finetuning_table": [
+      {
+        "param": "Kozmolojik Sabit (Λ / ρ_V)",
+        "range": "Kuramsal beklentiden 10^50–10^123 mertebe küçük; galaksi oluşumu için dar aralık",
+        "impact": "Biraz büyük olsa galaksiler ve yıldızlar oluşamazdı; negatif olsa evren hızla kendi içine çökerdi."
+      },
+      {
+        "param": "Güçlü Nükleer Kuvvet",
+        "range": "Genelde %50; karbon/oksijen dengesi için %0,4 hassasiyet",
+        "impact": "%0,4 sapma bile yıldızlardaki karbon veya oksijenin neredeyse tamamını yok ederdi."
+      },
+      {
+        "param": "Kütleçekim Sabiti (G)",
+        "range": "Elektromanyetizmaya oranla çok dar aralık",
+        "impact": "Zayıf olsa galaksi/süpernova oluşmaz; güçlü olsa yıldızlar çok küçük ve kısa ömürlü olurdu."
+      },
+      {
+        "param": "Zayıf Nükleer Kuvvet",
+        "range": "10 kat zayıflama eşiği",
+        "impact": "10 kat zayıf olsa erken nötronlar hızla helyuma döner, güneş gibi uzun ömürlü yıldızlar oluşmazdı."
+      },
+      {
+        "param": "Yukarı-Aşağı Kuark Kütle Farkı",
+        "range": "Elektron kütlesi ve zayıf kuvvete bağlı dar fark",
+        "impact": "Proton ve nötron kararlılığı bozulur, karmaşık atom kimyası ortaya çıkamazdı."
+      }
+    ],
+    "inceayar": [
+      {
+        "badge": "Tasarım Çıkarımı",
+        "title": "Swinburne ve Collins Tipolojisi",
+        "body": "Richard Swinburne biyolojik yapıların uzamsal düzeninden ziyade doğa yasalarının kararlılığına (zamansal düzen) odaklanır. Robin Collins ise yasalar, sabitler ve başlangıç koşullarının ince ayarının, kör tesadüfe kıyasla bilinçli bir tasarımcı hipotezi altında çok daha olası olduğunu savunur.",
+        "note": "Metodolojik tartışma: Yaşamın varlığı zaten bilinen bir 'eski kanıt' (old evidence) olduğundan olasılık hesabı tarafsız bir başlangıç noktası varsayımı gerektirir."
+      },
+      {
+        "badge": "Antropik İtiraz",
+        "title": "Gözlemsel Seçim Etkisi (Sober)",
+        "body": "Elliott Sober, 10 inçlik gözenekli balık ağı analojisiyle gözlemcinin bir elek işlevi gördüğünü savunur: Yalnızca yaşamı mümkün kılan sabitlerin bulunduğu bir evrende gözlemci ortaya çıkabildiği için, gözlemimiz tasarım lehine ekstra kanıt sunmaz.",
+        "note": "Monton ve Kotzen gibi felsefeciler bu seçim etkisinin açıklama talebini tamamen ortadan kaldırmadığını savunarak Sober'i eleştirmiştir."
+      },
+      {
+        "badge": "Fiziksel Alternatif",
+        "title": "Çoklu Evren (Multiverse) ve Eleştirileri",
+        "body": "Ebedî enflasyon ile sicim kuramı peyzajının birleşimi farklı sabitlere sahip sayısız ada evren üretir. Bayes teoremine göre bu durum yaşam dostu bir evrenin ortaya çıkma olasılığını 1'e yaklaştırır.",
+        "note": "Felsefi sorunlar: Ters Kumarbaz Safsatası suçlaması, gözlemci tipikliği varsayımları (Vilenkin, Bostrom) ve sonsuz sınıflarda olasılık tanımlamayı zorlaştıran 'ölçü problemi'."
+      }
+    ],
+    "itirazlar": [
+      {
+        "q": "1. Öncül Eleştirisi: Deneyimimiz yalnızca maddenin şekil değiştirdiğini gösteriyor; yoktan var oluşa uygulanabilir mi?",
+        "critique": "J. L. Mackie ve Graham Oppy, evren içi tüm nedensellik gözlemlerimizin mevcut maddenin yeniden düzenlenmesine dayandığını, ex nihilo (yoktan) başlangıca genellenemeyeceğini ve nedensiz başlangıçların zihinde çelişkisiz düşünülebileceğini savunur.",
+        "reply": "Craig ve Reichenbach, mantıksal imkân ile zihinde canlandırmanın karıştırıldığını belirtir; maddi neden (material cause) olmasa bile hiçlikten bir şeyin kendiliğinden çıkamaması nedeniyle etkin bir nedenin (efficient cause) metafizik bir ilke olarak geçerli olduğunu savunur."
+      },
+      {
+        "q": "Zaman Öncesi Nedensellik: Zamanın ilk anının bir nedeni nasıl olabilir?",
+        "critique": "Adolf Grünbaum ve Wes Morriston, nedenselliğin zamansal bir önce-sonra sırası gerektirdiğini, zamanın kendisi başladığında 'öncesi' olmayacağı için neden aramanın anlamsız olduğunu öne sürer.",
+        "reply": "Kelâm ve analitik teizm savunucuları, zamansal öncelik ile nedensel önceliği ayırır. İlk nedenin evrenin ilk anıyla eşzamanlı olabileceği ve ona zamansal olarak değil nedensel/ontolojik olarak öncelikli bulunduğu savunulur."
+      },
+      {
+        "q": "Kuantum Vakumu ve B-Teorisi (Blok Evren): Büyük Patlama mutlak bir başlangıç mıdır?",
+        "critique": "Sean Carroll gibi fizikçiler Büyük Patlama'nın yalnızca genişlemenin başlangıcı olduğunu, kuantum vakumunun 'hiçlik' olmadığını ve göreliliğin işaret ettiği B-teorisinde (blok evren) geçmiş sınırın yoktan var oluş değil geometrik bir kenar olduğunu savunur.",
+        "reply": "KCA savunucuları kuantum vakumunun da fizik yasalarına tabi bir fiziksel sistem olduğunu ve açıklanmaya muhtaç bulunduğunu belirtir; ayrıca B-teorisinde bile sonlu bir ilk anın varlığının dışsal bir açıklama gerektirip gerektirmediği tartışılmaya devam eder."
+      },
+      {
+        "q": "Özel İstisna (Special Pleading), Bileşim Safsatası ve Zamansız İrade Sorunu",
+        "critique": "Eleştirmenler, evren yerine Tanrı'yı nedensiz bırakmanın özel istisna olduğunu, parçaların özelliğini bütüne yüklemenin bileşim safsatası doğurduğunu ve zaman dışı bir varlığın önce-sonra gerektiren bir 'karar' veremeyeceğini ileri sürer.",
+        "reply": "Savunucular 1. öncülün 'her şeyin' değil 'var olmaya başlayan her şeyin' bir nedeni olduğunu söylediğini, dolayısıyla başlangıcı olmayan ezelî bir varlığın istisna sayılmadığını belirtir; ayrıca ilâhî iradenin zamansal psikolojik bir süreç değil ezelî bir tercih olduğu savunulur."
+      }
+    ],
+    "schools_table": [
+      {
+        "school": "Mu'tezile",
+        "focus": "İlâhî Adalet ('Adl)",
+        "approach": "Hüsün-kubuh fiillerde zâtîdir ve akılla bilinir. Ahlaki kötülüğün faili Allah değil, özgür iradesini kullanan insandır."
+      },
+      {
+        "school": "Eş'arîlik",
+        "focus": "Mutlak Kudret (Kudra) ve İrade",
+        "approach": "İyilik ve kötülük şeriatla belirlenir. Her fiili yaratan Allah'tır; insan ise 'kesb' (kazanma) doktrini gereği ahlaken sorumludur."
+      },
+      {
+        "school": "Mâtürîdîlik",
+        "focus": "İlâhî Hikmet (Hikmet)",
+        "approach": "Ontolojik olarak hüsün-kubuh eşyada zâtî, epistemolojik yaptırım vahye bağlıdır. Sınırlı insan aklının kötü gördüğü şeyler imtihan ve evrensel hikmet düzeninin parçasıdır."
+      }
+    ],
+    "kotuluk": [
+      {
+        "badge": "İlâhî Hikmet & Ta'dîl",
+        "title": "İmtihan ve Ahlaki Olgunlaşma",
+        "body": "Kelâm geleneği kötülük problemini Batılı teodiseden farklı olarak ta'dîl (ilâhî adaleti savunma) bağlamında ele alır. Bakara 2/155 ışığında zorluklar tesadüfi değil; sabır, tevekkül ve şükür yoluyla ahlaki kemâle ulaşmayı sağlayan bir imtihan alanıdır.",
+        "note": "Mâtürîdî düşüncede hikmet, kudret ve adalet sıfatları birbirinden bağımsız değil bütüncül olarak değerlendirilir."
+      },
+      {
+        "badge": "Bilim Felsefesi",
+        "title": "Metodolojik vs. Felsefi Natüralizm",
+        "body": "Michael Ruse ve Elliott Sober'in vurguladığı üzere metodolojik natüralizm, bilimin yalnızca gözlemlenebilir ve test edilebilir doğa yasalarıyla çalışan bir yöntem olduğunu söyler. Felsefi natüralizm ise doğaüstünün var olmadığını iddia eden metafizik bir inançtır.",
+        "note": "Bu ayrım sayesinde biyolojik evrim veya kozmoloji gibi bilimsel kuramlar, doğrudan ateist bir metafizik zorunluluk olarak görülmeden incelenebilir."
+      }
+    ],
+    "sozluk": [
+      {
+        "term": "İsbât-ı Vâcib",
+        "def": "Varlığı zorunlu olan Allah'ın mevcudiyetini akli ve felsefi delillerle ortaya koymayı amaçlayan kelâm ve felsefe disiplini."
+      },
+      {
+        "term": "Hudûs",
+        "def": "Bir varlığın veya bütün olarak evrenin yokluktan sonra sonradan varlık sahasına çıkması; yaratılmışlık."
+      },
+      {
+        "term": "Cevher ve Araz",
+        "def": "Cevher boşlukta yer kaplayıp kendi başına durabilen temel öz; araz ise renk, hareket, tat gibi ancak cevherle var olabilen geçici niteliktir."
+      },
+      {
+        "term": "Vâcibü'l-Vücûd / Mümkin",
+        "def": "Vâcibü'l-vücûd varlığı özü gereği zorunlu olan; mümkin ise var olması da yok olması da eşit ihtimalli olup varlık için bir sebebe muhtaç olandır."
+      },
+      {
+        "term": "Müreccih / Muhassıs",
+        "def": "Varlık ve yokluk arasında eşit konumdaki mümkün bir varlığın var olmasını tercih eden (müreccih) veya ona belirli sıfatları tahsis eden (muhassıs) etkin sebep."
+      },
+      {
+        "term": "Devr ve Teselsül",
+        "def": "Devr, iki şeyin birbirinin varlık sebebi olması (kısır döngü); teselsül ise sebepler zincirinin sonsuza dek sürmesidir. Kelâmda her ikisi de aklen bâtıl sayılır."
+      },
+      {
+        "term": "Tenzih",
+        "def": "Allah'ı yaratılmışlara benzemekten (teşbih), cisim, cevher veya araz olmaktan ve sonradan olan sıfatlardan mutlak biçimde yüce ve uzak tutma ilkesi."
+      },
+      {
+        "term": "Hüsün ve Kubuh",
+        "def": "Fiillerin ve değerlerin iyi/güzel (hüsün) veya kötü/çirkin (kubuh) oluşunun akılla mı yoksa yalnızca vahiyle mi bilineceğini inceleyen kelâm ve usul tartışması."
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var raw = document.getElementById("site-data").textContent;
+      var data = JSON.parse(raw);
+
+      function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (typeof text === "string") node.textContent = text;
+        return node;
+      }
+
+      function renderCards(containerId, items) {
+        var container = document.getElementById(containerId);
+        container.textContent = "";
+        if (!items.length) {
+          container.appendChild(el("p", "empty-state", "Arama kriterinize uygun kayıt bulunamadı."));
+          return;
+        }
+        items.forEach(function (item) {
+          var card = el("article", "card");
+          card.appendChild(el("span", "card-badge", item.badge));
+          card.appendChild(el("h3", "", item.title));
+          card.appendChild(el("p", "", item.body));
+          if (item.note) {
+            card.appendChild(el("div", "card-note", item.note));
+          }
+          container.appendChild(card);
+        });
+      }
+
+      function renderTable(tbodyId, rows, keys) {
+        var tbody = document.getElementById(tbodyId);
+        tbody.textContent = "";
+        if (!rows.length) {
+          var tr = document.createElement("tr");
+          var td = document.createElement("td");
+          td.colSpan = keys.length;
+          td.textContent = "Arama kriterinize uygun satır bulunamadı.";
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+          return;
+        }
+        rows.forEach(function (row) {
+          var tr = document.createElement("tr");
+          keys.forEach(function (key) {
+            var td = document.createElement("td");
+            td.textContent = row[key];
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderObjections(items) {
+        var list = document.getElementById("itirazlar-list");
+        list.textContent = "";
+        if (!items.length) {
+          list.appendChild(el("p", "empty-state", "Arama kriterinize uygun itiraz başlığı bulunamadı."));
+          return;
+        }
+        items.forEach(function (item, idx) {
+          var details = document.createElement("details");
+          if (idx === 0) details.open = true;
+          var summary = el("summary", "", item.q);
+          var body = el("div", "qa-body");
+
+          body.appendChild(el("span", "qa-block-label", "İtirazın Özü"));
+          body.appendChild(el("p", "", item.critique));
+
+          body.appendChild(el("span", "qa-block-label reply", "Karşı Yanıt ve Değerlendirme"));
+          body.appendChild(el("p", "", item.reply));
+
+          details.appendChild(summary);
+          details.appendChild(body);
+          list.appendChild(details);
+        });
+      }
+
+      function renderGlossary(items) {
+        var grid = document.getElementById("sozluk-grid");
+        grid.textContent = "";
+        if (!items.length) {
+          grid.appendChild(el("p", "empty-state", "Arama kriterinize uygun terim bulunamadı."));
+          return;
+        }
+        items.forEach(function (item) {
+          var card = el("article", "term-card");
+          card.appendChild(el("div", "term-title", item.term));
+          card.appendChild(el("p", "", item.def));
+          grid.appendChild(card);
+        });
+      }
+
+      function filterList(list, query) {
+        if (!query) return list;
+        return list.filter(function (obj) {
+          return Object.keys(obj).some(function (k) {
+            return String(obj[k]).toLocaleLowerCase("tr").indexOf(query) !== -1;
+          });
+        });
+      }
+
+      function renderAll(query) {
+        var q = (query || "").trim().toLocaleLowerCase("tr");
+        renderCards("klasik-cards", filterList(data.klasik, q));
+        renderCards("kozmoloji-cards", filterList(data.kozmoloji, q));
+        renderTable("finetuning-tbody", filterList(data.finetuning_table, q), ["param", "range", "impact"]);
+        renderCards("inceayar-cards", filterList(data.inceayar, q));
+        renderObjections(filterList(data.itirazlar, q));
+        renderTable("schools-tbody", filterList(data.schools_table, q), ["school", "focus", "approach"]);
+        renderCards("kotuluk-cards", filterList(data.kotuluk, q));
+        renderGlossary(filterList(data.sozluk, q));
+      }
+
+      renderAll("");
+
+      var searchInput = document.getElementById("site-search");
+      searchInput.addEventListener("input", function (e) {
+        renderAll(e.target.value);
+      });
+
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activateTab(nextTab, moveFocus) {
+        tabs.forEach(function (tab, i) {
+          var selected = tab === nextTab;
+          tab.setAttribute("aria-selected", selected ? "true" : "false");
+          tab.setAttribute("tabindex", selected ? "0" : "-1");
+          panels[i].hidden = !selected;
+        });
+        if (moveFocus) nextTab.focus();
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener("click", function () {
+          activateTab(tab, false);
+        });
+        tab.addEventListener("keydown", function (e) {
+          var nextIndex = null;
+          if (e.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+          else if (e.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+          else if (e.key === "Home") nextIndex = 0;
+          else if (e.key === "End") nextIndex = tabs.length - 1;
+
+          if (nextIndex !== null) {
+            e.preventDefault();
+            activateTab(tabs[nextIndex], true);
+          }
+        });
+      });
+
+      var themeBtn = document.getElementById("theme-toggle");
+      var modes = ["system", "dark", "light"];
+      var labels = { system: "Tema: Sistem", dark: "Tema: Koyu", light: "Tema: Açık" };
+      var currentModeIndex = 0;
+
+      themeBtn.addEventListener("click", function () {
+        currentModeIndex = (currentModeIndex + 1) % modes.length;
+        var mode = modes[currentModeIndex];
+        if (mode === "system") {
+          document.documentElement.removeAttribute("data-theme");
+          themeBtn.setAttribute("aria-pressed", "false");
+        } else {
+          document.documentElement.setAttribute("data-theme", mode);
+          themeBtn.setAttribute("aria-pressed", "true");
+        }
+        themeBtn.textContent = labels[mode];
+      });
+    })();
+  </script>
+</body>
+</html>
